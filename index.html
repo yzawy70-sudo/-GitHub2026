@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>يوسف → مريم | باكالوريا لا تُنسى</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #fef6fb 0%, #f5e9f0 100%);
+            color: #3a2c32;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        /* أنيميشن خلفية نجوم وورود */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, #fff0f8, #ffe4f0);
+        }
+        .floating-petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .petal {
+            position: absolute;
+            background: rgba(255, 200, 220, 0.6);
+            width: 15px;
+            height: 15px;
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(45deg);
+            animation: floatPetals linear infinite;
+        }
+        @keyframes floatPetals {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+        section {
+            margin: 90px 0;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(5px);
+            border-radius: 60px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        h2 {
+            font-size: 2.3rem;
+            color: #b84c6f;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            position: relative;
+            width: 100%;
+        }
+        h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #e9a2bb;
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: rgba(255, 245, 250, 0.85);
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #b84c6f, #e27294);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .btn-primary, .btn-outline {
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: #e27294;
+            color: white;
+            box-shadow: 0 8px 18px rgba(226, 114, 148, 0.3);
+        }
+        .btn-primary:hover {
+            transform: scale(1.03);
+            background: #c95c80;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e9a2bb;
+            color: #b84c6f;
+        }
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .time-card {
+            background: white;
+            border-radius: 30px;
+            padding: 15px 25px;
+            min-width: 90px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .time-card span {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #e27294;
+        }
+        .long-letter {
+            line-height: 1.9;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+        .qualities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+        }
+        .quality-card {
+            background: white;
+            border-radius: 45px;
+            padding: 25px 15px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+        .quality-card i {
+            font-size: 2.8rem;
+            color: #e27294;
+        }
+        .certificate {
+            background: linear-gradient(145deg, #fff5fb, #fff0f5);
+            border: 3px dashed #e9a2bb;
+            text-align: center;
+            padding: 35px;
+        }
+        .promises {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .promise-item {
+            background: #fffdff;
+            border-radius: 30px;
+            padding: 20px;
+            width: 250px;
+            border-right: 8px solid #e9a2bb;
+        }
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 50px;
+            padding: 12px 20px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            font-family: inherit;
+            border: 1px solid #ffe0eb;
+        }
+        .music-player i {
+            font-size: 1.5rem;
+            color: #e27294;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+        }
+        @media (max-width: 700px) {
+            section { padding: 30px 20px; margin: 50px 0; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+        .heartbeat {
+            animation: heartbeat 1.2s infinite;
+        }
+        @keyframes heartbeat {
+            0%,100%{ transform: scale(1);}
+            50%{ transform: scale(1.1);}
+        }
+        .visible-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s;
+        }
+        .visible-fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .youtube-note {
+            font-size: 0.7rem;
+            color: #b88da0;
+            margin-top: 8px;
+        }
+        button {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-animation"></div>
+<div class="floating-petals" id="petalsContainer"></div>
+
+<!-- مشغل موسيقى "هي جنة" - حمود الخضر -->
+<div class="music-player" id="musicToggle">
+    <i class="fas fa-headphones-alt"></i>
+    <span style="font-size: 0.85rem;">🎵 هي جنة - حمود الخضر</span>
+    <i class="fas fa-play" id="playPauseIcon" style="font-size: 1rem;"></i>
+</div>
+<!-- تشغيل موسيقى يوتيوب عبر iframe مخفي + تحكم -->
+<div id="youtubeAudio" style="display:none;"></div>
+
+<div class="container">
+    <!-- HERO -->
+    <section class="hero visible-fade">
+        <h1>شكراً مريم <span class="heartbeat">❤️</span></h1>
+        <p style="font-size: 1.2rem;">من يوسف إلى مريم .. لأنكِ كنتِ النور في أصعب أيام الباكالوريا</p>
+        <div class="btn-group">
+            <button class="btn-primary" id="scrollToLetterBtn">📜 اقرأ رسالة يوسف</button>
+            <button class="btn-outline" id="scrollToQualitiesBtn">✨ صفاتكِ النادرة</button>
+        </div>
+    </section>
+
+    <!-- العد التنازلي لأيام الباك -->
+    <section class="visible-fade">
+        <h2>⏳ منذ انتهاء الباكالوريا</h2>
+        <div class="timer" id="countdownTimer">
+            <div class="time-card"><span id="days">00</span><br>يوم</div>
+            <div class="time-card"><span id="hours">00</span><br>ساعة</div>
+            <div class="time-card"><span id="minutes">00</span><br>دقيقة</div>
+            <div class="time-card"><span id="seconds">00</span><br>ثانية</div>
+        </div>
+        <p style="text-align:center; margin-top:15px;">كل يوم يمر وأنا أتذكر فضلكِ</p>
+    </section>
+
+    <!-- رسالة الشكر الطويلة من يوسف -->
+    <section id="letterSection" class="visible-fade">
+        <h2><i class="fas fa-feather-alt"></i> رسالة يوسف إلى مريم</h2>
+        <div class="long-letter">
+            <p>مريم،</p>
+            <p>أنا يوسف. أكتبُ إليكِ هذه الكلمات من قلبٍ يعرف معنى الجميل. أيام الباكالوريا كانت مرهقة، مليئة بالخوف والضغط، لكنكِ كنتِ كالملاك الذي يُمسك بيدي كلما كدتُ أسقط. لا أنسى أبداً كيف كنتِ تجلسين معي ساعاتٍ طويلة تشرحين لي مسائل الرياضيات التي كنتُ أعتقد أنها مستحيلة، وكنتِ تقولين "لا تستسلم، أنت قوي".</p>
+            <p>تذكرين تلك الليلة قبل امتحان الفيزياء؟ كنتُ خائفاً جداً، فأرسلتِ لي رسالة: "يوسف، أنا واثقة منك. ركز فقط وستجتازها بامتياز". وهكذا كان بالفعل. لم تكتفي بالشرح الأكاديمي، بل غرستِ في داخلي ثقة بنفسي لم أكن أملكها. ساعدتني في تنظيم وقتي، وأعطيتني ملخصات بخط يدك الجميل، وضحكتِ معي في لحظات الإرهاق لتمنحيني طاقة جديدة.</p>
+            <p>بفضل الله ثم بفضلكِ، تمكنت من تجاوز الباك بعلامات مشرّفة. لكن الأهم من العلامات هو أنني تعلمت منكِ معنى العطاء بدون مقابل، ومعنى الصداقة الحقيقية. هذا الموقع ليس سوى جزء بسيط من امتناني، لأنني أعلم أن الكلمات وحدها لا تكفي. شكراً لكِ على كل شيء، يا صديقة العمر. أنتِ تستحقين كل الخير.</p>
+            <div style="margin-top: 30px; text-align: left; font-weight: 600;">── يوسف، الذي لن ينسى فضلكِ أبداً</div>
+        </div>
+    </section>
+
+    <!-- الذكريات -->
+    <section class="visible-fade">
+        <h2>📸 ذكريات لا تُنسى مع مريم</h2>
+        <div class="qualities-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px,1fr));">
+            <div class="quality-card"><i class="fas fa-chalkboard-user"></i><h3>شرح الليل</h3><small>صبر أسطوري</small></div>
+            <div class="quality-card"><i class="fas fa-mug-hot"></i><h3>استراحات القهوة</h3><small>ضحكات وطاقة</small></div>
+            <div class="quality-card"><i class="fas fa-brain"></i><h3>خرائط ذهنية</h3><small>عبقرية تنظيم</small></div>
+            <div class="quality-card"><i class="fas fa-hand-peace"></i><h3>دعم معنوي</h3><small>ما كنت لأستمر بدونك</small></div>
+        </div>
+    </section>
+
+    <!-- صفات مريم المطورة -->
+    <section id="qualitiesSection" class="visible-fade">
+        <h2>⭐ مريم كما رآها يوسف</h2>
+        <div class="qualities-grid">
+            <div class="quality-card"><i class="fas fa-heart"></i><h3>طيبة نادرة</h3><p>قلبها أبيض كالثلج</p></div>
+            <div class="quality-card"><i class="fas fa-hands-helping"></i><h3>مساعدة بلا حدود</h3><p>دون انتظار مقابل</p></div>
+            <div class="quality-card"><i class="fas fa-dove"></i><h3>صبر لا ينضب</h3><p>تشرح مئة مرة بابتسامة</p></div>
+            <div class="quality-card"><i class="fas fa-gem"></i><h3>ذكاء متوهج</h3><p>فهم سريع وشرح أروع</p></div>
+            <div class="quality-card"><i class="fas fa-star-of-life"></i><h3>ملهِمة</h3><p>غيرت نظرتي للنجاح</p></div>
+        </div>
+    </section>
+
+    <!-- وعود يوسف الصادقة -->
+    <section class="visible-fade">
+        <h2>🤝 وعود يوسف لمريم</h2>
+        <div class="promises">
+            <div class="promise-item"><i class="fas fa-check-circle"></i> <strong>لن أنسى فضلكِ مهما طال الزمن</strong></div>
+            <div class="promise-item"><i class="fas fa-hand-sparkles"></i> <strong>سأكون سنداً لكِ كما كنتِ لي</strong></div>
+            <div class="promise-item"><i class="fas fa-calendar-week"></i> <strong>سأحتفظ بكل رسائلك التشجيعية</strong></div>
+            <div class="promise-item"><i class="fas fa-trophy"></i> <strong>كل نجاح قادم سأهديه لكِ</strong></div>
+        </div>
+    </section>
+
+    <!-- شهادة تقدير باسم مريم من يوسف -->
+    <section class="certificate visible-fade">
+        <i class="fas fa-award" style="font-size: 3rem; color:#e9a2bb;"></i>
+        <h2 style="font-size: 1.7rem;">شهادة امتنان خاصة</h2>
+        <p>تُمنح هذه الشهادة إلى <strong>مريم</strong> من <strong>يوسف</strong> تقديراً لدورها الاستثنائي في تجاوز محنة الباكالوريا، ومساعدتها الصادقة التي غيّرت المسار.</p>
+        <button id="downloadCertBtn" class="btn-primary" style="margin-top:20px; background:#b84c6f;"><i class="fas fa-download"></i> تحميل الشهادة (صورة)</button>
+    </section>
+
+    <!-- رسالة ختامية قوية من يوسف مع قلب سري -->
+    <section style="text-align: center;">
+        <button id="secretFinalBtn" class="btn-primary" style="background:#c26482;"><i class="fas fa-envelope-open-heart"></i> كلمة أخيرة من يوسف ❤️</button>
+        <div id="secretFinalMsg" style="display: none; margin-top: 30px; background: #fff0f5; border-radius: 45px; padding: 30px;">
+            <i class="fas fa-quote-right" style="font-size: 2rem;"></i>
+            <p style="font-size: 1.2rem; margin: 20px 0;">"لن أنسى مساعدتك أبداً يا مريم.. هذا الموقع ليس سوى بداية الامتنان. أنتِ سبب في نجاحي، وأنتِ صديقة العمر. شكراً لكِ على كل شيء من أعماق قلبي."</p>
+            <div><i class="fas fa-calendar-alt"></i> <span id="finalDate"></span></div>
+            <div class="heartbeat" style="font-size: 2rem; margin-top: 15px;">❤️ من يوسف</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>صُمم بكل الوفاء ✨ من يوسف إلى مريم | باكالوريا 2026</p>
+        <p id="liveDate" style="font-size: 0.8rem;"></p>
+    </footer>
+</div>
+
+<script>
+    // ----- موسيقى "هي جنة" - حمود الخضر من يوتيوب (تحميل تلقائي مع تفاعل المستخدم) -----
+    let player;
+    let musicPlaying = false;
+    const musicToggleDiv = document.getElementById('musicToggle');
+    const playPauseIcon = document.getElementById('playPauseIcon');
+
+    // دالة لتحميل موسيقى اليوتيوب عبر API (بدون iframe مرئي)
+    function loadYouTubeAudio() {
+        // إنشاء iframe مخفي لتشغيل الصوت فقط من فيديو "هي جنة"
+        const iframe = document.createElement('iframe');
+        iframe.id = "youtubeAudioPlayer";
+        iframe.style.display = "none";
+        // الرابط المطلوب: https://youtu.be/BuiceEK0-K0?si=QIz5BB0zus2xxbv0
+        // نستخدم embed مع autoplay=0 في البداية و enablejsapi=1
+        iframe.src = "https://www.youtube.com/embed/BuiceEK0-K0?enablejsapi=1&autoplay=0&controls=0&loop=1&playlist=BuiceEK0-K0";
+        iframe.allow = "autoplay";
+        document.body.appendChild(iframe);
+        return iframe;
+    }
+
+    let youtubeIframe = null;
+    let isYoutubeReady = false;
+
+    // عند أول نقرة على زر الموسيقى يتم التحميل والتشغيل
+    musicToggleDiv.addEventListener('click', async () => {
+        if (!youtubeIframe) {
+            youtubeIframe = loadYouTubeAudio();
+            // نعطي المهلة حتى يتم تحميل iframe
+            setTimeout(() => {
+                if (youtubeIframe && youtubeIframe.contentWindow) {
+                    // محاولة إرسال أمر play عبر postMessage (حل تقريبي للتشغيل)
+                    // لكن الطريقة الأسهل: توجيه المستخدم لبدء التشغيل عبر youtube API؟ سنستخدم تقنية simple: فتح فيديو صغير مخفي مع autoplay
+                    // الأسهل والأكثر توافقاً: تغيير src مرة أخرى مع autoplay=1
+                    if(!musicPlaying){
+                        youtubeIframe.src = "https://www.youtube.com/embed/BuiceEK0-K0?enablejsapi=1&autoplay=1&controls=0&loop=1&playlist=BuiceEK0-K0";
+                        musicPlaying = true;
+                        playPauseIcon.className = "fas fa-pause";
+                    } else {
+                        // إيقاف صعب عبر iframe بدون api كامل، لكن سنعيد تحميله بدون autoplay
+                        youtubeIframe.src = "https://www.youtube.com/embed/BuiceEK0-K0?enablejsapi=1&autoplay=0&controls=0&loop=1&playlist=BuiceEK0-K0";
+                        musicPlaying = false;
+                        playPauseIcon.className = "fas fa-play";
+                    }
+                }
+            }, 500);
+        } else {
+            // تبادل التشغيل
+            if (!musicPlaying) {
+                youtubeIframe.src = "https://www.youtube.com/embed/BuiceEK0-K0?enablejsapi=1&autoplay=1&controls=0&loop=1&playlist=BuiceEK0-K0";
+                musicPlaying = true;
+                playPauseIcon.className = "fas fa-pause";
+            } else {
+                youtubeIframe.src = "https://www.youtube.com/embed/BuiceEK0-K0?enablejsapi=1&autoplay=0&controls=0&loop=1&playlist=BuiceEK0-K0";
+                musicPlaying = false;
+                playPauseIcon.className = "fas fa-play";
+            }
+        }
+    });
+
+    // التاريخ الحي
+    function updateDates() {
+        const now = new Date();
+        const opt = { year:'numeric', month:'long', day:'numeric' };
+        const todayStr = now.toLocaleDateString('ar-EG', opt);
+        document.getElementById('liveDate').innerHTML = `📅 ${todayStr}`;
+        const finalDateSpan = document.getElementById('finalDate');
+        if(finalDateSpan) finalDateSpan.innerText = todayStr;
+    }
+    updateDates();
+    setInterval(updateDates, 60000);
+
+    // العد التنازلي من آخر يوم باكالوريا 2026 (افتراضي 20 يونيو)
+    const endOfBac = new Date(2026, 5, 20, 0, 0, 0);
+    function updateCountdown() {
+        const now = new Date();
+        const diff = now - endOfBac;
+        let seconds = Math.floor(Math.abs(diff) / 1000);
+        let days = Math.floor(seconds / 86400);
+        seconds %= 86400;
+        let hours = Math.floor(seconds / 3600);
+        seconds %= 3600;
+        let minutes = Math.floor(seconds / 60);
+        let secs = seconds % 60;
+        document.getElementById('days').innerText = days < 10 ? '0'+days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0'+hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0'+minutes : minutes;
+        document.getElementById('seconds').innerText = secs < 10 ? '0'+secs : secs;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // تأثير fade-in
+    const faders = document.querySelectorAll('.visible-fade');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    faders.forEach(el => observer.observe(el));
+
+    // أزرار التمرير
+    document.getElementById('scrollToLetterBtn')?.addEventListener('click', () => {
+        document.getElementById('letterSection')?.scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('scrollToQualitiesBtn')?.addEventListener('click', () => {
+        document.getElementById('qualitiesSection')?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // زر الرسالة السرية
+    const secretBtnFinal = document.getElementById('secretFinalBtn');
+    const secretMsgDiv = document.getElementById('secretFinalMsg');
+    if(secretBtnFinal && secretMsgDiv) {
+        secretBtnFinal.addEventListener('click', () => {
+            if(secretMsgDiv.style.display === 'none' || secretMsgDiv.style.display === '') {
+                secretMsgDiv.style.display = 'block';
+                secretBtnFinal.innerHTML = '<i class="fas fa-envelope-open-heart"></i> إخفاء الرسالة 💖';
+                // تأثير قلب طائر
+                const heartFly = document.createElement('div');
+                heartFly.innerHTML = '❤️';
+                heartFly.style.position = 'fixed';
+                heartFly.style.fontSize = '3rem';
+                heartFly.style.left = '50%';
+                heartFly.style.top = '70%';
+                heartFly.style.transform = 'translateX(-50%)';
+                heartFly.style.opacity = '0.8';
+                heartFly.style.pointerEvents = 'none';
+                heartFly.style.transition = 'all 0.8s';
+                heartFly.style.zIndex = '999';
+                document.body.appendChild(heartFly);
+                setTimeout(() => { heartFly.style.transform = 'translateY(-150px) scale(1.8)'; heartFly.style.opacity = '0'; setTimeout(() => heartFly.remove(), 800); }, 20);
+            } else {
+                secretMsgDiv.style.display = 'none';
+                secretBtnFinal.innerHTML = '<i class="fas fa-envelope-open-heart"></i> كلمة أخيرة من يوسف ❤️';
+            }
+        });
+    }
+
+    // تحميل الشهادة
+    const downloadBtn = document.getElementById('downloadCertBtn');
+    if(downloadBtn) {
+        downloadBtn.addEventListener('click', () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 600;
+            canvas.height = 400;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#fff5f9';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#b84c6f';
+            ctx.font = 'bold 26px "Cairo"';
+            ctx.fillText('شهادة امتنان', 210, 80);
+            ctx.font = '18px "Cairo"';
+            ctx.fillStyle = '#5e3a48';
+            ctx.fillText('تُمنح للمتميزة: مريم', 190, 150);
+            ctx.fillText('من يوسف تقديراً لمساعدتها في الباكالوريا 2026', 100, 220);
+            ctx.fillStyle = '#e27294';
+            ctx.font = 'italic 16px "Cairo"';
+            ctx.fillText('الموقع كدليل على الجميل لن يُنسى أبداً', 150, 300);
+            const link = document.createElement('a');
+            link.download = 'شهادة_تقدير_لمريم_من_يوسف.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    }
+
+    // بتلات ورد متحركة
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        const size = Math.random() * 12 + 8;
+        petal.style.width = size + 'px';
+        petal.style.height = size + 'px';
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.animationDuration = Math.random() * 6 + 6 + 's';
+        petal.style.animationDelay = Math.random() * 5 + 's';
+        petal.style.background = `rgba(255, 180, 200, ${Math.random() * 0.4 + 0.2})`;
+        document.getElementById('petalsContainer').appendChild(petal);
+        setTimeout(() => petal.remove(), 12000);
+    }
+    setInterval(createPetal, 600);
+    for(let i=0;i<15;i++) setTimeout(createPetal, i*300);
+
+    // تأثير نقر على بطاقات الصفات
+    const qualityCards = document.querySelectorAll('.quality-card');
+    qualityCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const msg = document.createElement('div');
+            msg.innerText = '💖 شكراً لكِ مريم - يوسف 💖';
+            msg.style.position = 'fixed';
+            msg.style.bottom = '30%';
+            msg.style.left = '50%';
+            msg.style.transform = 'translateX(-50%)';
+            msg.style.backgroundColor = '#e27294';
+            msg.style.color = 'white';
+            msg.style.padding = '12px 24px';
+            msg.style.borderRadius = '40px';
+            msg.style.zIndex = '999';
+            msg.style.fontWeight = 'bold';
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 1500);
+        });
+    });
+</script>
+</body>
+</html>
